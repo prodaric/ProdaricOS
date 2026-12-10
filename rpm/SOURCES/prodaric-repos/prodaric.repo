@@ -1,0 +1,6 @@
+[prodaric]
+name=ProdaricOS — paquetes propios
+baseurl=https://coderic.com/os/45/$basearch/
+enabled=0
+gpgcheck=0
+# Hello World: el repo propio se activa cuando haya espejo público.

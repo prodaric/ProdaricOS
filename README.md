@@ -10,11 +10,27 @@ No es CodericOS. No es el framework `prodaric-framework`.
 
 | Edición | Alcance | Notas |
 | --- | --- | --- |
-| Hub | Clientes que hablan con la infraestructura Prodaric desde Windows | Suite de instalación de aplicaciones cliente; no es la ISO Fedora |
-| Kiosk | Punto de venta, pedidos, autoservicio | Estación pública o desatendida; base Fedora |
-| Server | Intranet de la organización | Servidores de aplicación y datos; base Fedora |
-| Cloud | Internet / despliegue en la nube | Misma base; perfil orientado a operación remota |
+| Workstation | Estación de escritorio GNOME | Hello World: se construye |
+| Hub | Clientes Windows hacia la infraestructura Prodaric | Fuera del compose de ISO |
+| Kiosk | Punto de venta, pedidos, autoservicio | Kickstart futuro |
+| Server | Intranet de la organización | Kickstart futuro |
+| Cloud | Internet / despliegue en la nube | Kickstart futuro |
+
+Detalle: [docs/editions.md](docs/editions.md).
+
+## Workstation (Hello World)
+
+Identidad Hello World (`NAME=ProdaricOS`, `ID=prodaricos`) vía kickstart `%post`. Los RPM `prodaric-release` y `prodaric-repos` están en `rpm/` para el remix formal.
+
+```bash
+./scripts/build-rpms.sh
+./scripts/build-repo.sh
+./scripts/compose-workstation.sh
+./scripts/verify-iso.sh out/ProdaricOS-Workstation-45-HelloWorld.iso
+```
+
+La ISO queda en `out/` y en `/var/tmp/prodaricos-compose/`.
 
 ## Estado
 
-No hay imagen publicada. Se documentan las cuatro ediciones. La primera ISO Fedora se elegirá entre Kiosk, Server o Cloud. Hub es entrega cliente, fuera del compose de ISO.
+Hello World Workstation en composición. Hub, Kiosk, Server y Cloud documentados sin imagen.

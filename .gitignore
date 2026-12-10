@@ -1,0 +1,16 @@
+# ISO y salida del compose
+./out/
+out/
+*.iso
+*.rpm
+
+# Árbol rpmbuild local
+rpm/BUILD/
+rpm/BUILDROOT/
+rpm/RPMS/
+rpm/SRPMS/
+rpm/SOURCES/os-release
+rpm/SOURCES/prodaric.repo
+
+# Logs de compose y verificación
+*.log
