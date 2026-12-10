@@ -1,5 +1,5 @@
 [prodaric]
 name=ProdaricOS — paquetes propios
-baseurl=https://prodaric.github.io/ProdaricOS/45/$basearch/
+baseurl=https://prodaric.github.io/prodaric-packages/45/$basearch/
 enabled=1
 gpgcheck=0
