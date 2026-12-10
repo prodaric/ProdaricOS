@@ -20,7 +20,9 @@ Detalle: [docs/editions.md](docs/editions.md).
 
 ## Workstation (Hello World)
 
-Identidad Hello World (`NAME=ProdaricOS`, `ID=prodaricos`) vía kickstart `%post`. Los RPM `prodaric-release` y `prodaric-repos` están en `rpm/` para el remix formal.
+Identidad Hello World (`NAME=ProdaricOS`, `ID=prodaricos`) vía kickstart `%post`. Los RPM `prodaric-release`, `prodaric-repos` y `prodaric-logos` están en `rpm/` para el remix formal.
+
+Los assets de `prodaric-logos` son **mock** (placeholders). El diseño final los sustituye sin cambiar las rutas de instalación (`/usr/share/backgrounds/prodaricos/`, `/usr/share/prodaricos/pixmaps/`, `/usr/share/grub/themes/prodaricos/`).
 
 ```bash
 ./scripts/build-rpms.sh

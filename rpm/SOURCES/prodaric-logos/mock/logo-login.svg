@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="640" height="160" viewBox="0 0 640 160" role="img" aria-label="ProdaricOS mock login logo">
+  <defs>
+    <linearGradient id="mark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fea032"/>
+      <stop offset="100%" stop-color="#fe7b05"/>
+    </linearGradient>
+  </defs>
+  <rect x="8" y="20" width="120" height="120" rx="24" fill="url(#mark)"/>
+  <rect x="32" y="92" width="72" height="18" rx="5" fill="#1a120c"/>
+  <rect x="32" y="68" width="52" height="18" rx="5" fill="#1a120c"/>
+  <rect x="32" y="44" width="32" height="18" rx="5" fill="#1a120c"/>
+  <text x="152" y="98" font-family="DejaVu Sans, Liberation Sans, sans-serif" font-size="56" font-weight="700" fill="#fea032">ProdaricOS</text>
+</svg>

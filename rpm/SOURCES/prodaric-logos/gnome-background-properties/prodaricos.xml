@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE wallpapers SYSTEM "gnome-wp-list.dtd">
+<wallpapers>
+  <wallpaper deleted="false">
+    <name>ProdaricOS</name>
+    <filename>/usr/share/backgrounds/prodaricos/prodaricos-default.png</filename>
+    <options>zoom</options>
+    <shade_type>solid</shade_type>
+    <pcolor>#1a120c</pcolor>
+    <scolor>#3d2412</scolor>
+  </wallpaper>
+</wallpapers>

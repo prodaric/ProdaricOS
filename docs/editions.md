@@ -12,7 +12,7 @@ ProdaricOS es la distribución Fedora para empresas. Vida en Coderic Business.
 
 ## Workstation
 
-Base Fedora Workstation 45, GNOME. Paquetes propios: `prodaric-release`, `prodaric-repos`. Herramientas mínimas del Hello World: `git`, `podman`.
+Base Fedora Workstation 45, GNOME. Paquetes propios: `prodaric-release`, `prodaric-repos`, `prodaric-logos`. Herramientas mínimas del Hello World: `git`, `podman`.
 
 ## Hub
 

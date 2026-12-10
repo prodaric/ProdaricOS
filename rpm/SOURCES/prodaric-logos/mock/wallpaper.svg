@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<svg xmlns="http://www.w3.org/2000/svg" width="3840" height="2160" viewBox="0 0 3840 2160" role="img" aria-label="ProdaricOS mock wallpaper">
+  <defs>
+    <linearGradient id="sky" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#1a120c"/>
+      <stop offset="55%" stop-color="#2a1a10"/>
+      <stop offset="100%" stop-color="#3d2412"/>
+    </linearGradient>
+    <linearGradient id="mark" x1="0%" y1="0%" x2="100%" y2="100%">
+      <stop offset="0%" stop-color="#fea032"/>
+      <stop offset="100%" stop-color="#fe7b05"/>
+    </linearGradient>
+    <linearGradient id="glow" x1="0%" y1="0%" x2="0%" y2="100%">
+      <stop offset="0%" stop-color="#fea032" stop-opacity="0.22"/>
+      <stop offset="100%" stop-color="#fe7b05" stop-opacity="0"/>
+    </linearGradient>
+  </defs>
+  <rect width="3840" height="2160" fill="url(#sky)"/>
+  <circle cx="3200" cy="420" r="720" fill="url(#glow)"/>
+  <circle cx="480" cy="1760" r="560" fill="#fea032" fill-opacity="0.08"/>
+  <!-- Rounded-square stack mark (distinct from hexagon) -->
+  <g transform="translate(1680 780)">
+    <rect x="0" y="0" width="480" height="480" rx="96" fill="url(#mark)"/>
+    <rect x="96" y="288" width="288" height="64" rx="16" fill="#1a120c"/>
+    <rect x="96" y="192" width="208" height="64" rx="16" fill="#1a120c"/>
+    <rect x="96" y="96" width="128" height="64" rx="16" fill="#1a120c"/>
+  </g>
+</svg>
