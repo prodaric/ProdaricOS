@@ -1,6 +1,6 @@
 Name:           prodaric-release
 Version:        45
-Release:        14
+Release:        15
 Summary:        Identidad de ProdaricOS Workstation
 License:        MIT
 URL:            https://github.com/prodaric/ProdaricOS
@@ -26,5 +26,8 @@ install -D -m 0644 os-release %{buildroot}/usr/lib/os-release
 /usr/lib/os-release
 
 %changelog
+* Thu Dec 10 2026 Coderic <coderic@coderic.org> - 45-15
+- Alineado con prodaric-repos 45-15 (repo en GitHub Pages)
+
 * Thu Dec 10 2026 Coderic <coderic@coderic.org> - 45-14
 - Hello World Workstation; Provides alineado con Fedora 45-14
