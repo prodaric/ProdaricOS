@@ -16,7 +16,7 @@ DISK_GB="${DISK_GB:-25}"
 RAM_MB="${RAM_MB:-4096}"
 CPUS="${CPUS:-2}"
 EXPECT_NAME="${EXPECT_NAME:-ProdaricOS}"
-EXPECT_ID="${EXPECT_ID:-prodaricos}"
+EXPECT_ID="${EXPECT_ID:-prodaric}"
 if [[ ! -f "$BOOT_ISO" ]]; then
   echo "Falta netinst: $BOOT_ISO" >&2
   exit 1

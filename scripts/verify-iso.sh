@@ -3,7 +3,7 @@
 set -euo pipefail
 ISO="${1:?uso: verify-iso.sh ruta.iso}"
 EXPECT_NAME="${EXPECT_NAME:-ProdaricOS}"
-EXPECT_ID="${EXPECT_ID:-prodaricos}"
+EXPECT_ID="${EXPECT_ID:-prodaric}"
 MNT="$(mktemp -d)"
 SQ="$(mktemp -d)"
 cleanup() { sudo umount "$MNT" 2>/dev/null || true; sudo rm -rf "$MNT" "$SQ"; }
