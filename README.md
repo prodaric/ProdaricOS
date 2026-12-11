@@ -27,7 +27,7 @@ Imagen: estación de escritorio con GNOME (base Fedora Workstation 45), `git` y 
 | Producto | Prodaric OS Workstation |
 | Archivo ISO | `ProdaricOS-Workstation-45.iso` (nombre de archivo del pipeline; el producto visible es Prodaric OS) |
 | Identidad del sistema (`os-release` / RPM) | `NAME="Prodaric OS"`, `ID=prodaric`, hostname `prodaric`; Vendor RPM: Coderic Corporation |
-| Namespace de descarga (R2) | `prodaric` → `download.coderic.org/prodaric/45/Workstation/…` |
+| Namespace de descarga (R2) | `prodaric` → `download.coderic.org/prodaric/45/Workstation/latest/…` |
 
 `ID=prodaric` es la identidad del SO y el namespace de la casa.
 
@@ -55,9 +55,9 @@ Para ver el watermark Prodaric en GDM y el splash Plymouth hay que reconstruir `
 
 Canal de ISO (junto a CodericOS): `https://download.coderic.org/`. Documentación canónica en el meta-repo Coderic: `infra/download/`.
 
-URL prevista tras publicar una Workstation verificada:
+URL canónica (retención: solo `latest/` en R2):
 
-`https://download.coderic.org/prodaric/45/Workstation/Workstation/ProdaricOS-Workstation-45.iso`
+`https://download.coderic.org/prodaric/45/Workstation/latest/ProdaricOS-Workstation-45.iso`
 
 Hoy las ISO son de desarrollo: el pipeline está listo; **no publicar** hasta el artefacto verificado. Publicación local (credenciales R2 en el entorno):
 

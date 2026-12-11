@@ -9,7 +9,6 @@ RELEASE="45"
 LABEL=""
 ISO_PATH=""
 SUMS_PATH=""
-UPDATE_LATEST=0
 DRY_RUN=0
 
 usage() {
@@ -19,16 +18,20 @@ Uso: publish-iso.sh --distro coderic|prodaric --label <etiqueta> --iso <ruta.iso
 Obligatorios:
   --distro     coderic | prodaric
                (prefijo en download.coderic.org; coincide con ID=coderic/prodaric de os-release)
-  --label      etiqueta de la imagen (p. ej. Workstation)
+  --label      etiqueta de la imagen (compat; no crea ruta aparte)
   --iso        ruta al archivo .iso
 
 Opcionales:
   --edition    edición (default: Workstation)
   --release    versión mayor (default: 45)
   --sums       ruta a SHA256SUMS (si falta, se genera desde la ISO)
-  --latest     también publica bajo .../latest/
+  --latest     aceptado por compat; la retención solo publica .../latest/
   --dry-run    muestra claves y comandos sin subir
   -h, --help   esta ayuda
+
+Retención R2: una sola copia canónica en
+  <distro>/<release>/<edition>/latest/<iso|SHA256SUMS>
+No se sube una segunda copia bajo <label>/ (poco espacio en el bucket).
 
 Variables de entorno (o config.env junto a este script):
   CLOUDFLARE_ACCOUNT_ID, R2_ACCESS_KEY_ID, R2_SECRET_ACCESS_KEY
@@ -45,7 +48,7 @@ while [[ $# -gt 0 ]]; do
     --label) LABEL="${2:-}"; shift 2 ;;
     --iso) ISO_PATH="${2:-}"; shift 2 ;;
     --sums) SUMS_PATH="${2:-}"; shift 2 ;;
-    --latest) UPDATE_LATEST=1; shift ;;
+    --latest) shift ;;
     --dry-run) DRY_RUN=1; shift ;;
     -h|--help) usage; exit 0 ;;
     *) echo "Opción desconocida: $1" >&2; usage >&2; exit 2 ;;
@@ -102,7 +105,6 @@ if ! command -v aws >/dev/null 2>&1; then
 fi
 
 ISO_NAME="$(basename "$ISO_PATH")"
-PREFIX="${DISTRO}/${RELEASE}/${EDITION}/${LABEL}"
 LATEST_PREFIX="${DISTRO}/${RELEASE}/${EDITION}/latest"
 TMP_SUMS=""
 cleanup() {
@@ -141,10 +143,5 @@ put_object() {
   echo "OK https://download.coderic.org/${key}"
 }
 
-put_object "$ISO_PATH" "${PREFIX}/${ISO_NAME}" "application/x-cd-image"
-put_object "$SUMS_PATH" "${PREFIX}/SHA256SUMS" "text/plain; charset=utf-8"
-
-if [[ "$UPDATE_LATEST" -eq 1 ]]; then
-  put_object "$ISO_PATH" "${LATEST_PREFIX}/${ISO_NAME}" "application/x-cd-image"
-  put_object "$SUMS_PATH" "${LATEST_PREFIX}/SHA256SUMS" "text/plain; charset=utf-8"
-fi
+put_object "$ISO_PATH" "${LATEST_PREFIX}/${ISO_NAME}" "application/x-cd-image"
+put_object "$SUMS_PATH" "${LATEST_PREFIX}/SHA256SUMS" "text/plain; charset=utf-8"
