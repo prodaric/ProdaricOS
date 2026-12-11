@@ -20,7 +20,16 @@ Detalle: [docs/editions.md](docs/editions.md).
 
 ## Workstation
 
-Imagen: estación de escritorio con GNOME (base Fedora Workstation 45), `git` y `podman`. El remix instala desde el canal DNF `prodaric-release`, `prodaric-repos` y `prodaric-logos` (identidad `NAME=ProdaricOS`, `ID=prodaric`, hostname `prodaric`).
+Imagen: estación de escritorio con GNOME (base Fedora Workstation 45), `git` y `podman`. El remix instala desde el canal DNF `prodaric-release`, `prodaric-repos` y `prodaric-logos`.
+
+| Qué | Valor |
+| --- | --- |
+| Producto | ProdaricOS Workstation |
+| Archivo ISO | `ProdaricOS-Workstation-45.iso` |
+| Identidad del sistema (`os-release` / RPM) | `NAME=ProdaricOS`, `ID=prodaric`, hostname `prodaric` |
+| Namespace de descarga (R2) | `prodaric` → `download.coderic.org/prodaric/45/Workstation/…` |
+
+`ID=prodaric` es la identidad del SO y el namespace de la casa.
 
 Los SPECS y el canal viven en [prodaric/prodaric-packages](https://github.com/prodaric/prodaric-packages), no en este repositorio.
 
@@ -29,14 +38,18 @@ Los SPECS y el canal viven en [prodaric/prodaric-packages](https://github.com/pr
 Requisitos: Fedora 45 netinst en `/var/tmp/fedora-45-netinst.iso`, `livemedia-creator`, red y sudo. La ISO se genera en local.
 
 ```bash
-./scripts/compose-workstation.sh
+PRODARIC_LOCAL_REPO=/var/tmp/prodaric-packages-compose/pages/45/x86_64 \
+  ./scripts/compose-workstation.sh
 ./scripts/verify-iso.sh out/ProdaricOS-Workstation-45.iso
-./scripts/install-qemu.sh
+PRODARIC_LOCAL_REPO=/var/tmp/prodaric-packages-compose/pages/45/x86_64 \
+  ./scripts/install-qemu.sh
 ```
 
-- Compose: ISO en `out/` (ignorada por git) y trabajo en `/var/tmp/prodaricos-compose/`.
-- `verify-iso.sh`: os-release, `prodaric.repo`, logos y RPM en el squashfs.
-- `install-qemu.sh`: instala a `out/ProdaricOS-dev.qcow2` con netinst + `kickstart/install-disk.ks` (Anaconda no admite kickstart desde ISO live) y comprueba el sistema instalado.
+- Compose: ISO `out/ProdaricOS-Workstation-45.iso` (ignorada por git) y trabajo en `/var/tmp/prodaricos-compose/`. `PRODARIC_LOCAL_REPO` sirve RPM locales al guest qemu cuando el canal público aún no los tiene.
+- `verify-iso.sh`: os-release, `prodaric.repo`, logos (GDM/Plymouth), ausencia de `fedora-logos` y RPM en el squashfs.
+- `install-qemu.sh`: Anaconda con netinst + `kickstart/install-disk.ks` → `out/ProdaricOS-dev.qcow2` (Anaconda no toma kickstart desde ISO live).
+
+Para ver el watermark Prodaric en GDM y el splash Plymouth hay que reconstruir `prodaric-logos` en el canal local (`prodaric-packages`: `./scripts/build-rpms.sh && ./scripts/build-repo.sh`) y **recomponer la ISO** con ese repo.
 
 ### Descarga pública (R2)
 
@@ -45,8 +58,6 @@ Canal de ISO (junto a CodericOS): `https://download.coderic.org/`. Documentació
 URL prevista tras publicar una Workstation verificada:
 
 `https://download.coderic.org/prodaric/45/Workstation/Workstation/ProdaricOS-Workstation-45.iso`
-
-`ID=prodaric` es la identidad del SO y el namespace de la casa.
 
 Hoy las ISO son de desarrollo: el pipeline está listo; **no publicar** hasta el artefacto verificado. Publicación local (credenciales R2 en el entorno):
 
