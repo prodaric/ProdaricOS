@@ -20,7 +20,7 @@ Detalle: [docs/editions.md](docs/editions.md).
 
 ## Workstation
 
-Imagen: estación de escritorio con GNOME (base Fedora Workstation 45), `git` y `podman`. El remix instala desde el canal DNF `prodaric-release`, `prodaric-repos` y `prodaric-logos` (identidad `NAME=ProdaricOS`, `ID=prodaricos`).
+Imagen: estación de escritorio con GNOME (base Fedora Workstation 45), `git` y `podman`. El remix instala desde el canal DNF `prodaric-release`, `prodaric-repos` y `prodaric-logos` (identidad `NAME=ProdaricOS`, `ID=prodaric`, hostname `prodaric`).
 
 Los SPECS y el canal viven en [prodaric/prodaric-packages](https://github.com/prodaric/prodaric-packages), no en este repositorio.
 
@@ -46,7 +46,7 @@ URL prevista tras publicar una Workstation verificada:
 
 `https://download.coderic.org/prodaric/45/Workstation/Workstation/ProdaricOS-Workstation-45.iso`
 
-`ID=prodaricos` es la identidad del SO. El path de publicación pública es `prodaric`, no `prodaricos`.
+`ID=prodaric` es la identidad del SO y el namespace de la casa.
 
 Hoy las ISO son de desarrollo: el pipeline está listo; **no publicar** hasta el artefacto verificado. Publicación local (credenciales R2 en el entorno):
 

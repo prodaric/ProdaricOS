@@ -18,7 +18,7 @@ Uso: publish-iso.sh --distro coderic|prodaric --label <etiqueta> --iso <ruta.iso
 
 Obligatorios:
   --distro     coderic | prodaric
-               (prefijo en download.coderic.org; no confundir con ID=codericos/prodaricos de os-release)
+               (prefijo en download.coderic.org; coincide con ID=coderic/prodaric de os-release)
   --label      etiqueta de la imagen (p. ej. Workstation)
   --iso        ruta al archivo .iso
 
