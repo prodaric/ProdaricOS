@@ -3,7 +3,7 @@
 # Anaconda no admite kickstart desde ISO live; se usa el netinst de Fedora.
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-COMPOSE_DIR="${COMPOSE_DIR:-/var/tmp/prodaricos-compose}"
+COMPOSE_DIR="${COMPOSE_DIR:-/var/tmp/prodaric-compose}"
 OUT_DIR="$ROOT/out"
 BOOT_ISO="${BOOT_ISO:-/var/tmp/fedora-45-netinst.iso}"
 QCOW="${QCOW:-$OUT_DIR/ProdaricOS-dev.qcow2}"
@@ -15,7 +15,7 @@ PRODARIC_HTTP_PORT="${PRODARIC_HTTP_PORT:-8767}"
 DISK_GB="${DISK_GB:-25}"
 RAM_MB="${RAM_MB:-4096}"
 CPUS="${CPUS:-2}"
-EXPECT_NAME="${EXPECT_NAME:-ProdaricOS}"
+EXPECT_NAME="${EXPECT_NAME:-Prodaric OS}"
 EXPECT_ID="${EXPECT_ID:-prodaric}"
 if [[ ! -f "$BOOT_ISO" ]]; then
   echo "Falta netinst: $BOOT_ISO" >&2

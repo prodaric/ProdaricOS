@@ -43,9 +43,9 @@ prodaric-logos
 %post
 rpm -q prodaric-release prodaric-repos prodaric-logos
 rpm -q fedora-logos && exit 1 || true
-test -f /usr/share/prodaricos/pixmaps/logo-gdm.svg
+test -f /usr/share/prodaric/pixmaps/logo-gdm.svg
 test -f /usr/share/plymouth/themes/spinner/watermark.png
-grep -q logo-gdm.svg /usr/share/glib-2.0/schemas/zz-prodaricos-background.gschema.override
+grep -q logo-gdm.svg /usr/share/glib-2.0/schemas/zz-prodaric-background.gschema.override
 grep -E '^(NAME|ID|VARIANT)=' /usr/lib/os-release
 command -v git
 command -v podman
