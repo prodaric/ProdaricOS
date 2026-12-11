@@ -1,7 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 ROOT="$(cd "$(dirname "$0")/.." && pwd)"
-COMPOSE_DIR="${COMPOSE_DIR:-/var/tmp/prodaricos-compose}"
+COMPOSE_DIR="${COMPOSE_DIR:-/var/tmp/prodaric-compose}"
 KS_SRC="$ROOT/kickstart/workstation.ks"
 RES="$COMPOSE_DIR/results"
 TMP="$COMPOSE_DIR/tmp"

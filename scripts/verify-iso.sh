@@ -2,7 +2,7 @@
 # Extrae el squashfs de la ISO live y comprueba identidad, repo, logos y RPM.
 set -euo pipefail
 ISO="${1:?uso: verify-iso.sh ruta.iso}"
-EXPECT_NAME="${EXPECT_NAME:-ProdaricOS}"
+EXPECT_NAME="${EXPECT_NAME:-Prodaric OS}"
 EXPECT_ID="${EXPECT_ID:-prodaric}"
 MNT="$(mktemp -d)"
 SQ="$(mktemp -d)"
@@ -21,10 +21,10 @@ fi
 sudo unsquashfs -d "$SQ/root" "$SQUASH" \
   usr/lib/os-release \
   etc/yum.repos.d/prodaric.repo \
-  usr/share/backgrounds/prodaricos \
-  usr/share/prodaricos/pixmaps \
+  usr/share/backgrounds/prodaric \
+  usr/share/prodaric/pixmaps \
   usr/share/plymouth/themes/spinner/watermark.png \
-  usr/share/glib-2.0/schemas/zz-prodaricos-background.gschema.override \
+  usr/share/glib-2.0/schemas/zz-prodaric-background.gschema.override \
   usr/lib/sysimage/rpm \
   var/lib/rpm >/dev/null
 ROOT="$SQ/root"
@@ -36,12 +36,12 @@ grep -q '^VARIANT="Workstation"' "$OS"
 echo "os-release OK ($EXPECT_NAME / $EXPECT_ID)"
 test -f "$ROOT/etc/yum.repos.d/prodaric.repo"
 echo "prodaric.repo OK"
-test -e "$ROOT/usr/share/backgrounds/prodaricos/prodaricos-default.svg" \
-  || test -e "$ROOT/usr/share/backgrounds/prodaricos/prodaricos-default.png"
-test -f "$ROOT/usr/share/prodaricos/pixmaps/logo-gdm.svg"
+test -e "$ROOT/usr/share/backgrounds/prodaric/prodaric-default.svg" \
+  || test -e "$ROOT/usr/share/backgrounds/prodaric/prodaric-default.png"
+test -f "$ROOT/usr/share/prodaric/pixmaps/logo-gdm.svg"
 test -f "$ROOT/usr/share/plymouth/themes/spinner/watermark.png"
 grep -q logo-gdm.svg \
-  "$ROOT/usr/share/glib-2.0/schemas/zz-prodaricos-background.gschema.override"
+  "$ROOT/usr/share/glib-2.0/schemas/zz-prodaric-background.gschema.override"
 echo "prodaric-logos OK"
 RPM_ROOT_ARGS=(--root "$ROOT")
 if [[ -d "$ROOT/usr/lib/sysimage/rpm" ]]; then

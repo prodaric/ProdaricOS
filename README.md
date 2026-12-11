@@ -24,9 +24,9 @@ Imagen: estación de escritorio con GNOME (base Fedora Workstation 45), `git` y 
 
 | Qué | Valor |
 | --- | --- |
-| Producto | ProdaricOS Workstation |
-| Archivo ISO | `ProdaricOS-Workstation-45.iso` |
-| Identidad del sistema (`os-release` / RPM) | `NAME=ProdaricOS`, `ID=prodaric`, hostname `prodaric` |
+| Producto | Prodaric OS Workstation |
+| Archivo ISO | `ProdaricOS-Workstation-45.iso` (nombre de archivo del pipeline; el producto visible es Prodaric OS) |
+| Identidad del sistema (`os-release` / RPM) | `NAME="Prodaric OS"`, `ID=prodaric`, hostname `prodaric`; Vendor RPM: Coderic Corporation |
 | Namespace de descarga (R2) | `prodaric` → `download.coderic.org/prodaric/45/Workstation/…` |
 
 `ID=prodaric` es la identidad del SO y el namespace de la casa.
@@ -45,7 +45,7 @@ PRODARIC_LOCAL_REPO=/var/tmp/prodaric-packages-compose/pages/45/x86_64 \
   ./scripts/install-qemu.sh
 ```
 
-- Compose: ISO `out/ProdaricOS-Workstation-45.iso` (ignorada por git) y trabajo en `/var/tmp/prodaricos-compose/`. `PRODARIC_LOCAL_REPO` sirve RPM locales al guest qemu cuando el canal público aún no los tiene.
+- Compose: ISO `out/ProdaricOS-Workstation-45.iso` (ignorada por git) y trabajo en `/var/tmp/prodaric-compose/`. `PRODARIC_LOCAL_REPO` sirve RPM locales al guest qemu cuando el canal público aún no los tiene.
 - `verify-iso.sh`: os-release, `prodaric.repo`, logos (GDM/Plymouth), ausencia de `fedora-logos` y RPM en el squashfs.
 - `install-qemu.sh`: Anaconda con netinst + `kickstart/install-disk.ks` → `out/ProdaricOS-dev.qcow2` (Anaconda no toma kickstart desde ISO live).
 
