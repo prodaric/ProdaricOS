@@ -142,7 +142,15 @@ grep -E '^(NAME|ID|VARIANT)=' "$OS"
 grep -q "^NAME=\"$EXPECT_NAME\"" "$OS"
 grep -q "^ID=$EXPECT_ID" "$OS"
 test -f "$WORK/root/etc/yum.repos.d/prodaric.repo"
-rpm --root "$WORK/root" -q prodaric-release prodaric-repos prodaric-logos
+RPM_ARGS=(--root "$WORK/root")
+if [[ -d "$WORK/root/usr/lib/sysimage/rpm" ]]; then
+  RPM_ARGS=(--root "$WORK/root" --dbpath /usr/lib/sysimage/rpm)
+fi
+rpm "${RPM_ARGS[@]}" -q prodaric-release prodaric-repos prodaric-logos
+if rpm "${RPM_ARGS[@]}" -q fedora-logos >/dev/null 2>&1; then
+  echo "fedora-logos no debe estar instalado" >&2
+  exit 1
+fi
 test -x "$WORK/root/usr/bin/git"
 test -x "$WORK/root/usr/bin/podman"
 echo "Instalación qcow2 OK: $QCOW"

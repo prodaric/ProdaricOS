@@ -22,6 +22,9 @@ sudo unsquashfs -d "$SQ/root" "$SQUASH" \
   usr/lib/os-release \
   etc/yum.repos.d/prodaric.repo \
   usr/share/backgrounds/prodaricos \
+  usr/share/prodaricos/pixmaps \
+  usr/share/plymouth/themes/spinner/watermark.png \
+  usr/share/glib-2.0/schemas/zz-prodaricos-background.gschema.override \
   usr/lib/sysimage/rpm \
   var/lib/rpm >/dev/null
 ROOT="$SQ/root"
@@ -35,17 +38,21 @@ test -f "$ROOT/etc/yum.repos.d/prodaric.repo"
 echo "prodaric.repo OK"
 test -e "$ROOT/usr/share/backgrounds/prodaricos/prodaricos-default.svg" \
   || test -e "$ROOT/usr/share/backgrounds/prodaricos/prodaricos-default.png"
+test -f "$ROOT/usr/share/prodaricos/pixmaps/logo-gdm.svg"
+test -f "$ROOT/usr/share/plymouth/themes/spinner/watermark.png"
+grep -q logo-gdm.svg \
+  "$ROOT/usr/share/glib-2.0/schemas/zz-prodaricos-background.gschema.override"
 echo "prodaric-logos OK"
-RPM_DB=""
+RPM_ROOT_ARGS=(--root "$ROOT")
 if [[ -d "$ROOT/usr/lib/sysimage/rpm" ]]; then
-  RPM_DB="$ROOT/usr/lib/sysimage/rpm"
-elif [[ -d "$ROOT/var/lib/rpm" ]]; then
-  RPM_DB="$ROOT/var/lib/rpm"
-fi
-if [[ -n "$RPM_DB" ]]; then
-  rpm --root "$ROOT" -q prodaric-release prodaric-repos prodaric-logos
-  echo "RPM prodaric-* OK"
-else
-  echo "No hay base RPM en el squashfs; se omitió rpm --root" >&2
+  RPM_ROOT_ARGS=(--root "$ROOT" --dbpath /usr/lib/sysimage/rpm)
+elif [[ ! -d "$ROOT/var/lib/rpm" ]]; then
+  echo "No hay base RPM en el squashfs" >&2
   exit 1
 fi
+rpm "${RPM_ROOT_ARGS[@]}" -q prodaric-release prodaric-repos prodaric-logos
+if rpm "${RPM_ROOT_ARGS[@]}" -q fedora-logos >/dev/null 2>&1; then
+  echo "fedora-logos no debe estar instalado" >&2
+  exit 1
+fi
+echo "RPM prodaric-* OK (sin fedora-logos)"

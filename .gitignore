@@ -14,3 +14,4 @@ rpm/SOURCES/prodaric.repo
 
 # Logs de compose y verificación
 *.log
+scripts/config.env
