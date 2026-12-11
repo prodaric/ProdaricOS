@@ -1,0 +1,178 @@
+name: Publish ISO to R2
+
+# Publica en https://download.coderic.org/ (bucket R2 coderic-download).
+# Solo workflow_dispatch. No publicar ISO de desarrollo sin verify-iso en verde.
+# Preferible en local: ./scripts/publish-iso-r2.sh (ver README).
+
+on:
+  workflow_dispatch:
+    inputs:
+      source:
+        description: "Origen del artefacto"
+        required: true
+        type: choice
+        options:
+          - url
+          - artifact
+        default: url
+      iso_url:
+        description: "URL de la ISO (si source=url). Debe ser HTTPS."
+        required: false
+        type: string
+      sums_url:
+        description: "URL de SHA256SUMS (opcional; si falta se calcula)"
+        required: false
+        type: string
+      artifact_name:
+        description: "Nombre del artifact (si source=artifact)"
+        required: false
+        type: string
+        default: iso
+      artifact_run_id:
+        description: "run_id del workflow que subió el artifact (misma rama/repo)"
+        required: false
+        type: string
+      iso_path:
+        description: "Ruta a la ISO dentro del artifact"
+        required: false
+        type: string
+        default: out/ProdaricOS-Workstation-45.iso
+      sums_path:
+        description: "Ruta a SHA256SUMS dentro del artifact"
+        required: false
+        type: string
+        default: out/SHA256SUMS
+      label:
+        description: "Etiqueta R2 (carpeta)"
+        required: true
+        type: string
+        default: Workstation
+      edition:
+        description: "Edición"
+        required: true
+        type: string
+        default: Workstation
+      release:
+        description: "Release mayor"
+        required: true
+        type: string
+        default: "45"
+      update_latest:
+        description: "También publicar bajo .../latest/"
+        required: true
+        type: boolean
+        default: false
+      confirm_public:
+        description: "Escriba PUBLISH para confirmar subida pública"
+        required: true
+        type: string
+
+permissions:
+  contents: read
+  actions: read
+
+concurrency:
+  group: publish-iso-prodaric
+  cancel-in-progress: false
+
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Confirmación explícita
+        run: |
+          if [ "${{ inputs.confirm_public }}" != "PUBLISH" ]; then
+            echo "Abortado: confirme con confirm_public=PUBLISH."
+            exit 1
+          fi
+
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Preparar directorio de trabajo
+        run: mkdir -p work
+
+      - name: Obtener ISO desde URL
+        if: inputs.source == 'url'
+        env:
+          ISO_URL: ${{ inputs.iso_url }}
+          SUMS_URL: ${{ inputs.sums_url }}
+        run: |
+          set -euo pipefail
+          if [ -z "${ISO_URL}" ]; then
+            echo "iso_url es obligatorio cuando source=url"; exit 1
+          fi
+          case "$ISO_URL" in
+            https://*) ;;
+            *) echo "Solo HTTPS"; exit 1 ;;
+          esac
+          NAME="$(basename "${ISO_URL%%\?*}")"
+          curl -fL --retry 3 -o "work/$NAME" "$ISO_URL"
+          if [ -n "${SUMS_URL}" ]; then
+            curl -fL --retry 3 -o work/SHA256SUMS "$SUMS_URL"
+          fi
+          echo "ISO_PATH=work/$NAME" >> "$GITHUB_ENV"
+          if [ -f work/SHA256SUMS ]; then
+            echo "SUMS_PATH=work/SHA256SUMS" >> "$GITHUB_ENV"
+          else
+            echo "SUMS_PATH=" >> "$GITHUB_ENV"
+          fi
+
+      - name: Obtener ISO desde artifact
+        if: inputs.source == 'artifact'
+        uses: actions/download-artifact@v4
+        with:
+          name: ${{ inputs.artifact_name }}
+          path: work
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          run-id: ${{ inputs.artifact_run_id }}
+
+      - name: Resolver rutas del artifact
+        if: inputs.source == 'artifact'
+        run: |
+          set -euo pipefail
+          ISO="work/${{ inputs.iso_path }}"
+          if [ ! -f "$ISO" ]; then
+            BASE="$(basename "${{ inputs.iso_path }}")"
+            if [ -f "work/$BASE" ]; then
+              ISO="work/$BASE"
+            else
+              echo "ISO no encontrada"; find work -type f | head -50; exit 1
+            fi
+          fi
+          echo "ISO_PATH=$ISO" >> "$GITHUB_ENV"
+          if [ -n "${{ inputs.sums_path }}" ] && [ -f "work/${{ inputs.sums_path }}" ]; then
+            echo "SUMS_PATH=work/${{ inputs.sums_path }}" >> "$GITHUB_ENV"
+          else
+            echo "SUMS_PATH=" >> "$GITHUB_ENV"
+          fi
+
+      - name: Instalar AWS CLI
+        run: |
+          sudo apt-get update -qq
+          sudo apt-get install -y -qq awscli
+
+      - name: Publicar a R2
+        env:
+          CLOUDFLARE_ACCOUNT_ID: ${{ secrets.CLOUDFLARE_ACCOUNT_ID }}
+          R2_ACCESS_KEY_ID: ${{ secrets.R2_ACCESS_KEY_ID }}
+          R2_SECRET_ACCESS_KEY: ${{ secrets.R2_SECRET_ACCESS_KEY }}
+          R2_BUCKET: ${{ secrets.R2_BUCKET }}
+        run: |
+          set -euo pipefail
+          SUMS_ARGS=()
+          if [ -n "${SUMS_PATH:-}" ]; then
+            SUMS_ARGS=(--sums "$SUMS_PATH")
+          fi
+          LATEST_ARGS=()
+          if [ "${{ inputs.update_latest }}" = "true" ]; then
+            LATEST_ARGS=(--latest)
+          fi
+          ./scripts/publish-iso-r2.sh \
+            --distro prodaric \
+            --edition "${{ inputs.edition }}" \
+            --release "${{ inputs.release }}" \
+            --label "${{ inputs.label }}" \
+            --iso "$ISO_PATH" \
+            "${SUMS_ARGS[@]}" \
+            "${LATEST_ARGS[@]}"

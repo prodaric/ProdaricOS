@@ -10,7 +10,7 @@ No es CodericOS. No es el framework `prodaric-framework`.
 
 | Edición | Alcance | Notas |
 | --- | --- | --- |
-| Workstation | Estación de escritorio GNOME | Hello World: se construye |
+| Workstation | Estación de escritorio GNOME | Se construye |
 | Hub | Clientes Windows hacia la infraestructura Prodaric | Fuera del compose de ISO |
 | Kiosk | Punto de venta, pedidos, autoservicio | Kickstart futuro |
 | Server | Intranet de la organización | Kickstart futuro |
@@ -18,18 +18,55 @@ No es CodericOS. No es el framework `prodaric-framework`.
 
 Detalle: [docs/editions.md](docs/editions.md).
 
-## Workstation (Hello World)
+## Workstation
 
-Identidad Hello World (`NAME=ProdaricOS`, `ID=prodaricos`) vía kickstart `%post`.
+Imagen: estación de escritorio con GNOME (base Fedora Workstation 45), `git` y `podman`. El remix instala desde el canal DNF `prodaric-release`, `prodaric-repos` y `prodaric-logos` (identidad `NAME=ProdaricOS`, `ID=prodaricos`).
 
-Los RPM de marca propios (`prodaric-release`, `prodaric-repos`, `prodaric-logos`) y el canal DNF viven en [prodaric/prodaric-packages](https://github.com/prodaric/prodaric-packages), no en este repositorio.
+Los SPECS y el canal viven en [prodaric/prodaric-packages](https://github.com/prodaric/prodaric-packages), no en este repositorio.
+
+### Compose y verificación (dev)
+
+Requisitos: Fedora 45 netinst en `/var/tmp/fedora-45-netinst.iso`, `livemedia-creator`, red y sudo. La ISO se genera en local.
 
 ```bash
 ./scripts/compose-workstation.sh
-./scripts/verify-iso.sh out/ProdaricOS-Workstation-45-HelloWorld.iso
+./scripts/verify-iso.sh out/ProdaricOS-Workstation-45.iso
+./scripts/install-qemu.sh
 ```
 
-La ISO queda en `out/` y en `/var/tmp/prodaricos-compose/`.
+- Compose: ISO en `out/` (ignorada por git) y trabajo en `/var/tmp/prodaricos-compose/`.
+- `verify-iso.sh`: os-release, `prodaric.repo`, logos y RPM en el squashfs.
+- `install-qemu.sh`: instala a `out/ProdaricOS-dev.qcow2` con netinst + `kickstart/install-disk.ks` (Anaconda no admite kickstart desde ISO live) y comprueba el sistema instalado.
+
+### Descarga pública (R2)
+
+Canal de ISO (junto a CodericOS): `https://download.coderic.org/`. Documentación canónica en el meta-repo Coderic: `infra/download/`.
+
+URL prevista tras publicar una Workstation verificada:
+
+`https://download.coderic.org/prodaric/45/Workstation/Workstation/ProdaricOS-Workstation-45.iso`
+
+`ID=prodaricos` es la identidad del SO. El path de publicación pública es `prodaric`, no `prodaricos`.
+
+Hoy las ISO son de desarrollo: el pipeline está listo; **no publicar** hasta el artefacto verificado. Publicación local (credenciales R2 en el entorno):
+
+```bash
+./scripts/publish-iso-r2.sh \
+  --distro prodaric --label Workstation \
+  --iso out/ProdaricOS-Workstation-45.iso \
+  --sums out/SHA256SUMS
+```
+
+En GitHub Actions: workflow `Publish ISO to R2` (`workflow_dispatch`, confirmación `PUBLISH`). Secretos: `CLOUDFLARE_ACCOUNT_ID`, `R2_ACCESS_KEY_ID`, `R2_SECRET_ACCESS_KEY`.
+
+Para probar RPM aún no publicados en Pages:
+
+```bash
+# desde prodaric-packages: build-rpms.sh && build-repo.sh
+export PRODARIC_LOCAL_REPO=/var/tmp/prodaric-packages-compose/pages/45/x86_64
+./scripts/compose-workstation.sh
+PRODARIC_LOCAL_REPO="$PRODARIC_LOCAL_REPO" ./scripts/install-qemu.sh
+```
 
 ## Repositorio DNF
 
@@ -43,4 +80,4 @@ Fuentes y CI del canal: [prodaric/prodaric-packages](https://github.com/prodaric
 
 ## Estado
 
-Hello World Workstation en composición. Hub, Kiosk, Server y Cloud documentados sin imagen. Repo DNF en [prodaric-packages](https://github.com/prodaric/prodaric-packages).
+Remix Workstation con canal DNF integrado en el kickstart. Compose, verify e install-qemu en modo dev. Pipeline de publicación a `download.coderic.org` listo; sin ISO pública hasta verificación. Hub, Kiosk, Server y Cloud documentados sin imagen.
